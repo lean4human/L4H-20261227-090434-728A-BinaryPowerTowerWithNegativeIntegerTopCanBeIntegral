@@ -9,5 +9,33 @@
   "harness_revision": "2013bfc6f06d0a547d796402183209880f496026",
   "repository": "lean4human/L4H-20261227-090434-728A-BinaryPowerTowerWithNegativeIntegerTopCanBeIntegral",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "9df3813910739ef0caea0293ac2b7a17b28a44293bd975b6c12c635514e8a423",
+      "source": {
+        "revision": "5f28d718a1fdc6845a56553e26036028972c2a8e",
+        "path": "README.md",
+        "sha256": "cfcd8f7cadb7268cfc54fcbfc68a04f5ff0c77ba79cf24f6c89f25ec0a0dcfac",
+        "authors": [
+          "Լ.Ƭ."
+        ],
+        "locator": "MathOverflow question 140261, second revision, second paragraph, question about a negative top exponent",
+        "prior_credit": "Լ.Ƭ. asked this question on MathOverflow. The author’s second revision replaced the original fixed height of eight by an arbitrary positive height."
+      },
+      "reading": {
+        "en": {
+          "statement": "Do there exist a positive integer $n$ and a negative integer $a$ such that $f_n(a)$ is an integer?",
+          "title": "Can a tower of twos with a negative integer on top have an integer value?",
+          "value": "A single example at any positive height would answer the question affirmatively. Excluding examples at finitely many heights leaves larger heights to consider."
+        },
+        "zh": {
+          "statement": "是否存在正整数 $n$ 和负整数 $a$，使得 $f_n(a)$ 是整数？",
+          "title": "底数为二且顶端为负整数的指数塔能取整数值吗？",
+          "value": "只要有一个正层数的例子就能肯定回答原问。排除有限多个层数后，仍需考虑更高的塔。"
+        }
+      }
+    }
+  }
 }
