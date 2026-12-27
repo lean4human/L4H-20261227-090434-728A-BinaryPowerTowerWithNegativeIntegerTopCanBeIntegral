@@ -1,0 +1,87 @@
+{
+  "clauses": [
+    {
+      "excerpt": "positive integer $n$",
+      "id": "height",
+      "lean_fragment": "0 < n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "negative integer $a$",
+      "id": "top",
+      "lean_fragment": "a < 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$f_n(a)$ is an integer",
+      "id": "integer",
+      "lean_fragment": "∃ m : ℤ, binaryTower140261 n a = (m : ℝ)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-5f28d718a1fdc6845a56553e26036028972c2a8e",
+  "reading": {
+    "en": {
+      "contribution": "A single example at any positive height would answer the question affirmatively. Excluding examples at finitely many heights leaves larger heights to consider.",
+      "credit": "Լ.Ƭ. asked this question on MathOverflow. The author’s second revision replaced the original fixed height of eight by an arbitrary positive height.",
+      "motivation": "Starting with a negative integer gives a fraction at the first step. Can later steps ever return to an integer?",
+      "statement": "Do there exist a positive integer $n$ and a negative integer $a$ such that $f_n(a)$ is an integer?",
+      "title": "Can a tower of twos with a negative integer on top have an integer value?"
+    },
+    "zh": {
+      "contribution": "只要有一个正层数的例子就能肯定回答原问。排除有限多个层数后，仍需考虑更高的塔。",
+      "credit": "Լ.Ƭ. 在 MathOverflow 提出此问。作者在第二版把原来固定的八层改为任意正层数。",
+      "motivation": "从负整数出发，第一步得到真分数。继续取二的幂，结果还能回到整数吗？",
+      "statement": "是否存在正整数 $n$ 和负整数 $a$，使得 $f_n(a)$ 是整数？",
+      "title": "底数为二且顶端为负整数的指数塔能取整数值吗？"
+    }
+  },
+  "repository": "lean4human/L4H-20261227-090434-728A-BinaryPowerTowerWithNegativeIntegerTopCanBeIntegral",
+  "review_scope": {
+    "boundary_cases": "Height zero would simply return the starting integer. It is excluded, as is a zero top exponent.",
+    "correspondence": {
+      "conclusion": "A single example at any positive height would answer the question affirmatively. Excluding examples at finitely many heights leaves larger heights to consider.",
+      "correspondence": "Iterating the real exponential map with base two places the next copy of two below the current value. An integer witness is cast to the reals for the final equality. Both the height and the starting integer are existentially quantified.",
+      "definitions": "Set $f_0(a)=a$ and $f_{j+1}(a)=2^{f_j(a)}$ using real exponentiation. The height $n$ counts the copies of two, and $a$ is the top exponent.",
+      "hypotheses": "Positive heights and strictly negative integer starting exponents.",
+      "reviewer": "site-review-5bAiCqR8S3Xq-CQG5VKfLvJs6CG9HYGkrJHsN-lK7uI",
+      "scope": "Height zero would simply return the starting integer. It is excluded, as is a zero top exponent.",
+      "source_statement": "Do there exist a positive integer $n$ and a negative integer $a$ such that $f_n(a)$ is an integer?"
+    },
+    "dependencies": "Real powers with base two, iteration of a function, integer casts and natural heights.",
+    "domains": "Positive heights and strictly negative integer starting exponents.",
+    "nonvacuity": "Height one and top exponent minus one meet the parameter constraints.",
+    "preparer": "site-publication-5f28d718a1fdc6845a56553e26036028972c2a8e",
+    "reviewer": "site-review-5bAiCqR8S3Xq-CQG5VKfLvJs6CG9HYGkrJHsN-lK7uI",
+    "source_sha256": "cfcd8f7cadb7268cfc54fcbfc68a04f5ff0c77ba79cf24f6c89f25ec0a0dcfac",
+    "target_digest": "9df3813910739ef0caea0293ac2b7a17b28a44293bd975b6c12c635514e8a423"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Լ.Ƭ."
+    ],
+    "locator": "MathOverflow question 140261, second revision, second paragraph, question about a negative top exponent",
+    "path": "README.md",
+    "prior_credit": "Լ.Ƭ. asked this question on MathOverflow. The author’s second revision replaced the original fixed height of eight by an arbitrary positive height.",
+    "revision": "5f28d718a1fdc6845a56553e26036028972c2a8e",
+    "sha256": "cfcd8f7cadb7268cfc54fcbfc68a04f5ff0c77ba79cf24f6c89f25ec0a0dcfac"
+  },
+  "source_digest": "cfcd8f7cadb7268cfc54fcbfc68a04f5ff0c77ba79cf24f6c89f25ec0a0dcfac",
+  "sources": {
+    "README.md": {
+      "sha256": "cfcd8f7cadb7268cfc54fcbfc68a04f5ff0c77ba79cf24f6c89f25ec0a0dcfac"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Analysis.SpecialFunctions.Pow.Real\n\nnoncomputable def binaryTower140261 (n : ℕ) (a : ℤ) : ℝ :=\n  (fun x : ℝ => (2 : ℝ) ^ x)^[n] (a : ℝ)\n\ndef wishpool_target_prop : Prop :=\n  ∃ (n : ℕ) (a : ℤ), 0 < n ∧ a < 0 ∧\n    ∃ m : ℤ, binaryTower140261 n a = (m : ℝ)\n",
+    "state": "preparing",
+    "target_digest": "9df3813910739ef0caea0293ac2b7a17b28a44293bd975b6c12c635514e8a423"
+  },
+  "target_id": "proposition"
+}

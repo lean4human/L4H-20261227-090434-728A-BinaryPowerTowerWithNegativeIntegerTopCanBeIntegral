@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "9df3813910739ef0caea0293ac2b7a17b28a44293bd975b6c12c635514e8a423",
-      "source": {
-        "revision": "5f28d718a1fdc6845a56553e26036028972c2a8e",
-        "path": "README.md",
-        "sha256": "cfcd8f7cadb7268cfc54fcbfc68a04f5ff0c77ba79cf24f6c89f25ec0a0dcfac",
-        "authors": [
-          "Լ.Ƭ."
-        ],
-        "locator": "MathOverflow question 140261, second revision, second paragraph, question about a negative top exponent",
-        "prior_credit": "Լ.Ƭ. asked this question on MathOverflow. The author’s second revision replaced the original fixed height of eight by an arbitrary positive height."
-      },
       "reading": {
         "en": {
           "statement": "Do there exist a positive integer $n$ and a negative integer $a$ such that $f_n(a)$ is an integer?",
@@ -35,7 +23,43 @@
           "title": "底数为二且顶端为负整数的指数塔能取整数值吗？",
           "value": "只要有一个正层数的例子就能肯定回答原问。排除有限多个层数后，仍需考虑更高的塔。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "Height zero would simply return the starting integer. It is excluded, as is a zero top exponent.",
+        "correspondence": {
+          "conclusion": "A single example at any positive height would answer the question affirmatively. Excluding examples at finitely many heights leaves larger heights to consider.",
+          "correspondence": "Iterating the real exponential map with base two places the next copy of two below the current value. An integer witness is cast to the reals for the final equality. Both the height and the starting integer are existentially quantified.",
+          "definitions": "Set $f_0(a)=a$ and $f_{j+1}(a)=2^{f_j(a)}$ using real exponentiation. The height $n$ counts the copies of two, and $a$ is the top exponent.",
+          "hypotheses": "Positive heights and strictly negative integer starting exponents.",
+          "reviewer": "site-review-5bAiCqR8S3Xq-CQG5VKfLvJs6CG9HYGkrJHsN-lK7uI",
+          "scope": "Height zero would simply return the starting integer. It is excluded, as is a zero top exponent.",
+          "source_statement": "Do there exist a positive integer $n$ and a negative integer $a$ such that $f_n(a)$ is an integer?"
+        },
+        "dependencies": "Real powers with base two, iteration of a function, integer casts and natural heights.",
+        "domains": "Positive heights and strictly negative integer starting exponents.",
+        "evidence": {
+          "audit_sha256": "8dde61180562caa3e2a50c4538073f81209b75163b184be3c07b2de1389c985e",
+          "owner_pull_request": 1,
+          "proposal_sha256": "91bd68548232ee8a1074db60f48a157de3f3475f17e485bdf592a8e915f11e6d"
+        },
+        "nonvacuity": "Height one and top exponent minus one meet the parameter constraints.",
+        "preparer": "site-publication-5f28d718a1fdc6845a56553e26036028972c2a8e",
+        "reviewer": "site-review-5bAiCqR8S3Xq-CQG5VKfLvJs6CG9HYGkrJHsN-lK7uI",
+        "source_sha256": "cfcd8f7cadb7268cfc54fcbfc68a04f5ff0c77ba79cf24f6c89f25ec0a0dcfac",
+        "target_digest": "9df3813910739ef0caea0293ac2b7a17b28a44293bd975b6c12c635514e8a423"
+      },
+      "source": {
+        "authors": [
+          "Լ.Ƭ."
+        ],
+        "locator": "MathOverflow question 140261, second revision, second paragraph, question about a negative top exponent",
+        "path": "README.md",
+        "prior_credit": "Լ.Ƭ. asked this question on MathOverflow. The author’s second revision replaced the original fixed height of eight by an arbitrary positive height.",
+        "revision": "5f28d718a1fdc6845a56553e26036028972c2a8e",
+        "sha256": "cfcd8f7cadb7268cfc54fcbfc68a04f5ff0c77ba79cf24f6c89f25ec0a0dcfac"
+      },
+      "state": "ready",
+      "target_digest": "9df3813910739ef0caea0293ac2b7a17b28a44293bd975b6c12c635514e8a423"
     }
   }
 }
